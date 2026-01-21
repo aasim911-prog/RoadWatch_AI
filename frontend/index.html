@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Road Object Detection</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Road Object Detection</h1>
+        </header>
+
+        <main>
+            <!-- Image Detection Section -->
+            <section class="card">
+                <h2>Image Detection</h2>
+                <div class="upload-area" id="image-upload-area">
+                    <div class="upload-placeholder">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <p>Drag & Drop specific image here or <span>Browse</span></p>
+                    </div>
+                    <input type="file" id="image-input" accept="image/*" hidden>
+                </div>
+
+                <div id="image-loader" class="loader hidden">Processing...</div>
+
+                <div id="image-result" class="result-container hidden">
+                    <h3>Result</h3>
+                    <div class="media-wrapper">
+                        <img id="image-output" src="" alt="Processed Image">
+                    </div>
+                    <div class="summary-box">
+                        <div class="summary-item">
+                            <span class="label">Vehicles</span>
+                            <span class="count" id="img-vehicles">0</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="label">Humans</span>
+                            <span class="count" id="img-humans">0</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="label">Animals</span>
+                            <span class="count" id="img-animals">0</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Detailed Vehicle Breakdown -->
+                <div id="img-details-container" class="details-box hidden">
+                    <h4>Detected Types</h4>
+                    <ul id="img-details-list"></ul>
+                </div>
+    </div>
+    </section>
+
+    <!-- Video Detection Section -->
+    <section class="card">
+        <h2>Video Detection</h2>
+        <div class="upload-area" id="video-upload-area">
+            <div class="upload-placeholder">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <p>Drag & Drop video here or <span>Browse</span></p>
+            </div>
+            <input type="file" id="video-input" accept="video/*" hidden>
+        </div>
+
+        <div id="video-loader" class="loader hidden">Processing (this may take a while)...</div>
+
+        <div id="video-result" class="result-container hidden">
+            <h3>Result</h3>
+            <div class="media-wrapper">
+                <video id="video-output" controls>
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            <div class="summary-box">
+                <p class="note">*Counts represent maximum concurrent detections in a single frame</p>
+                <div class="summary-grid">
+                    <div class="summary-item">
+                        <span class="label">Vehicles</span>
+                        <span class="count" id="vid-vehicles">0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="label">Humans</span>
+                        <span class="count" id="vid-humans">0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="label">Animals</span>
+                        <span class="count" id="vid-animals">0</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Detailed Vehicle Breakdown -->
+            <div id="vid-details-container" class="details-box hidden">
+                <h4>Detected Types (Max Concurrent)</h4>
+                <ul id="vid-details-list"></ul>
+            </div>
+        </div>
+    </section>
+    </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
